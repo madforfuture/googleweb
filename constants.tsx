@@ -28,23 +28,130 @@ export const NAV_LINKS: NavLink[] = [
 
 export const INITIAL_BLOGS: BlogPost[] = [
   {
-    id: 'future-of-web-design-2025',
-    title: 'The Future of Web Design in 2025',
-    excerpt: 'Discover the trends that will dominate the digital landscape next year, from AI integration to immersive 3D experiences.',
-    content: 'Web design is evolving faster than ever. In 2025, we expect to see a massive shift towards AI-driven personalization and immersive interfaces. Companies that adapt early will lead the market...',
+    id: 'ai-seo-revolution-2025',
+    title: 'Surviving the AI Search Era: SEO Strategies for 2025',
+    excerpt: 'Google\'s Search Generative Experience (SGE) is changing how we find information. Here is how to adapt your content strategy to stay visible.',
+    content: `The world of SEO is undergoing its most significant shift in a decade. With the rollout of Google's Search Generative Experience (SGE) and AI Overviews, the traditional "10 blue links" are being pushed further down the page.
+
+For businesses, this means the goal post has moved. It's no longer just about ranking for keywords; it's about being the referenced authority in the AI's answer.
+
+1. Focus on "Information Gain"
+AI can summarize existing content, but it cannot create new experiences. To rank in 2025, your content must offer unique data, personal anecdotes, or expert perspectives that an LLM cannot hallucinate.
+
+2. The Rise of Zero-Click Searches
+Users are getting their answers directly on the search page. Your strategy needs to shift from pure traffic volume to brand visibility. Optimize for "featured snippets" on steroids.
+
+3. Authority is King (E-E-A-T)
+Experience, Expertise, Authoritativeness, and Trustworthiness (E-E-A-T) are more critical than ever. Ensure your content is authored by real experts with verifiable credentials.
+
+At Mad for Future, we are helping clients transition their SEO strategies to be AI-proof, focusing on high-value, expert-led content that machines can cite but not replace.`,
+    category: 'SEO',
+    date: 'Feb 15, 2025',
+    imageUrl: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1000',
+    author: 'Akash Sankarasetty',
+    sources: ['Google Search Central', 'Search Engine Land']
+  },
+  {
+    id: 'web-design-trends-2025',
+    title: 'Web Design Trends 2025: Immersive, Fast, and Human',
+    excerpt: 'Bento grids, dark mode defaults, and the end of "corporate memphis". Discover the design trends defining the year.',
+    content: `As we move through 2025, web design is shedding the sterile, flat corporate look of the early 2020s in favor of richness, depth, and personality.
+
+Here are the top trends we are implementing at Mad for Future:
+
+1. Bento Grids
+Inspired by Apple's promotional materials and dashboard UI, Bento grids allow us to organize complex content into bite-sized, mobile-friendly rectangular boxes. It's structured, yet playful.
+
+2. Dark Mode as Default
+Dark mode is no longer a toggle; for many premium brands, it's the default. It saves battery, reduces eye strain, and conveys a sense of luxury and modernity—perfect for our high-end export and real estate clients.
+
+3. Micro-Interactions
+Static pages are boring. In 2025, buttons glow when you hover, cards tilt, and backgrounds shift subtly. These micro-interactions signal to the user that the site is "alive" and responsive to their presence.
+
+4. Performance is Aesthetic
+No matter how good a site looks, if it doesn't load in under 2 seconds, it's ugly to Google. We are using Next.js and advanced caching to ensure rich visuals don't compromise Core Web Vitals.`,
     category: 'Design',
-    date: 'Oct 24, 2024',
-    imageUrl: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=800',
+    date: 'Jan 28, 2025',
+    imageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=1000',
     author: 'Akash Sankarasetty'
   },
   {
-    id: 'seo-for-exporters',
-    title: 'SEO Strategies for Global Exporters',
-    excerpt: 'How Granite and Marble exporters can dominate international search results and find high-ticket buyers.',
-    content: 'For exporters, SEO isn\'t just about traffic—it\'s about the right traffic. Targeting specific geographic regions and industrial keywords is key to finding B2B buyers in the global market...',
-    category: 'SEO',
-    date: 'Oct 20, 2024',
-    imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800',
+    id: 'export-business-digital-growth',
+    title: 'From Local to Global: Digital Strategy for Indian Exporters',
+    excerpt: 'Stop relying solely on B2B marketplaces. Build your own digital asset to attract high-ticket international buyers.',
+    content: `For decades, Indian granite, marble, and textile exporters have relied heavily on platforms like Alibaba or Indiamart. While useful, these platforms commoditize your product—you are just one of a thousand listings competing on price.
+
+To truly scale in 2025, you need your own digital territory.
+
+The "Brand-First" Export Strategy:
+1. High-Performance Website: Your website is your 24/7 global sales rep. If it looks outdated, international buyers assume your infrastructure is too.
+2. LinkedIn B2B Lead Gen: Your buyers (architects, procurement managers) are on LinkedIn, not Instagram. We use targeted outreach to connect directly with decision-makers in the USA and UAE.
+3. SEO for Intent: rank for specific terms like "Black Galaxy Granite Supplier India" rather than generic terms. The volume is lower, but the intent is transactional.
+
+At Mad for Future, we specialize in taking local manufacturing giants and giving them a Silicon Valley-grade digital presence.`,
+    category: 'Business',
+    date: 'Jan 10, 2025',
+    imageUrl: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=1000',
+    author: 'Akash Sankarasetty'
+  },
+  {
+    id: 'video-marketing-dominance',
+    title: 'Why Short-Form Video is Non-Negotiable for B2B',
+    excerpt: 'Think Reels and Shorts are just for dancing? Think again. B2B decision makers are consuming video content at record rates.',
+    content: `The attention span economy has changed B2B marketing. Decision-makers don't have time to read 30-page whitepapers anymore. They want the insight in 60 seconds or less.
+
+Why Video Works for Boring Industries:
+Even if you sell logistics services or industrial machinery, video allows you to demonstrate capability. A 30-second timelapse of a warehouse operation builds more trust than a stock photo ever could.
+
+The "Faceless" Brand is Dead:
+People buy from people. Founders and CEOs need to step in front of the camera. Founder-led content on LinkedIn and YouTube Shorts is seeing 10x the engagement of corporate logo posts.
+
+Our Strategy:
+We are helping clients repurpose their long-form expertise into "snackable" video clips that drive traffic back to their main site. It's not about going viral; it's about being visible.`,
+    category: 'Marketing',
+    date: 'Dec 05, 2024',
+    imageUrl: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&q=80&w=1000',
+    author: 'Akash Sankarasetty'
+  },
+  {
+    id: 'whatsapp-automation-sales',
+    title: 'Automating Sales: The Power of WhatsApp Business API',
+    excerpt: 'Stop losing leads to slow response times. How to use WhatsApp automation to nurture leads while you sleep.',
+    content: `In India and emerging markets, WhatsApp is the internet. If your business isn't automatable on WhatsApp, you are leaking leads.
+
+The Problem with Manual Replies:
+A lead contacts you at 10 PM. You reply at 10 AM the next day. By then, they have already contacted 3 competitors.
+
+The Solution: WhatsApp Business API
+1. Instant Gratification: Send a brochure, pricing list, or booking link instantly upon inquiry.
+2. Nurture Sequences: Did a customer ask for a quote but didn't buy? Automate a follow-up message 24 hours later asking if they have questions.
+3. Segmentation: Tag users as "Cold", "Warm", or "Hot" and broadcast relevant offers to them without getting blocked.
+
+We integrate CRM systems directly with WhatsApp, ensuring that no lead is left behind.`,
+    category: 'Automation',
+    date: 'Nov 22, 2024',
+    imageUrl: 'https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&q=80&w=1000',
+    author: 'Akash Sankarasetty'
+  },
+  {
+    id: 'google-ads-vs-meta-ads-2025',
+    title: 'Google Ads vs. Meta Ads: Where to Spend in 2025?',
+    excerpt: 'The eternal debate. We break down the ROI of intent-based search vs. interest-based discovery for modern businesses.',
+    content: `Budget allocation is the hardest part of digital marketing. Should you pay for clicks on Google or impressions on Facebook/Instagram?
+
+The 2025 Rule of Thumb:
+
+Google Ads = "I need it now" (Demand Capture)
+Use Google Ads if you sell an emergency service (Plumbing, Healthcare) or a specific product people search for (Granite Slabs, CRM Software). The CPC (Cost Per Click) is higher, but the conversion rate is usually better because the intent is high.
+
+Meta Ads = "I didn't know I needed it" (Demand Generation)
+Use Meta (FB/IG) for lifestyle products, real estate, or innovative tech. People aren't searching for "luxury apartments" every day, but if they see a beautiful video walkthrough, they might click.
+
+The Hybrid Approach:
+The best campaigns use Meta to build awareness and Google to capture the brand search. If you aren't running both, you are leaving money on the table.`,
+    category: 'PPC',
+    date: 'Nov 15, 2024',
+    imageUrl: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=1000',
     author: 'Akash Sankarasetty'
   }
 ];
