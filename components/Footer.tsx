@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin, MessageCircle } from 'lucide-react';
@@ -84,7 +85,11 @@ const Footer: React.FC = () => {
 
         <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-slate-600 text-[10px] uppercase font-bold tracking-[0.2em]">
           <p>© {new Date().getFullYear()} Mad for Future. All rights reserved.</p>
-          <p className="mt-4 md:mt-0 text-slate-500">Founder: Akash Sankarasetty</p>
+          <div className="flex items-center space-x-6 mt-4 md:mt-0">
+             <span className="text-slate-500">Founder: Akash Sankarasetty</span>
+             <span className="w-px h-3 bg-slate-800"></span>
+             <Link to="/login" className="hover:text-red-500 transition-colors">Admin</Link>
+          </div>
           <div className="flex space-x-8 mt-4 md:mt-0">
             <Link to="/privacy" className="hover:text-red-500 transition-colors">Privacy</Link>
             <Link to="/terms" className="hover:text-red-500 transition-colors">Terms</Link>
