@@ -11,7 +11,7 @@ import BlogPost from './pages/BlogPost';
 import SEO from './components/SEO';
 import { CheckCircle2, Zap, ArrowRight, Globe, BarChart3, Rocket } from 'lucide-react';
 
-// Placeholder pages for simpler implementation
+// About Page Component
 const About: React.FC = () => (
   <div className="pt-32 pb-20 container mx-auto px-6 min-h-screen bg-black">
     <SEO 
@@ -44,6 +44,7 @@ const About: React.FC = () => (
   </div>
 );
 
+// Portfolio Page Component
 const Portfolio: React.FC = () => (
   <div className="pt-32 pb-20 container mx-auto px-6 min-h-screen bg-black">
     <SEO 
@@ -75,6 +76,7 @@ const Portfolio: React.FC = () => (
   </div>
 );
 
+// Industries Page Component
 const Industries: React.FC = () => (
   <div className="pt-32 pb-20 container mx-auto px-6 min-h-screen bg-black">
     <SEO 

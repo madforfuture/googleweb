@@ -1,9 +1,8 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, User, Share2, Globe, ExternalLink, Linkedin, Twitter, MessageCircle, Check } from 'lucide-react';
 import SEO from '../components/SEO';
-import Loading from '../components/Loading';
 import { INITIAL_BLOGS } from '../constants';
 
 const BlogPost: React.FC = () => {
