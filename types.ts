@@ -43,7 +43,6 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  businessName?: string;
-  password?: string; // Note: In a real production app, never store plain text passwords.
-  role: 'admin' | 'client';
+  password?: string;
+  role: 'admin';
 }
