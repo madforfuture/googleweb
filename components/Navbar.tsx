@@ -1,21 +1,35 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, UserCircle } from 'lucide-react';
 import { NAV_LINKS } from '../constants';
 import Logo from './Logo';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
+    
+    // Simple check for session existence to update UI
+    const checkSession = () => {
+      const session = localStorage.getItem('mf_session');
+      setIsLoggedIn(!!session);
+    };
+
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('storage', checkSession); // Listen for storage changes
+    checkSession(); // Initial check
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('storage', checkSession);
+    };
+  }, [location]); // Re-check on location change (e.g. after login redirect)
 
   const closeMenu = () => setIsOpen(false);
 
@@ -39,6 +53,15 @@ const Navbar: React.FC = () => {
               {link.name}
             </Link>
           ))}
+          
+          <Link 
+            to={isLoggedIn ? "/login" : "/login"} // Login page handles redirection if already logged in
+            className="text-sm font-bold uppercase tracking-widest text-white hover:text-red-500 flex items-center gap-2 transition-colors"
+          >
+            <UserCircle className="w-5 h-5" />
+            {isLoggedIn ? 'Dashboard' : 'Login'}
+          </Link>
+
           <Link 
             to="/contact" 
             className="btn-glow bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest flex items-center group shadow-lg shadow-red-900/20"
@@ -69,6 +92,14 @@ const Navbar: React.FC = () => {
               {link.name}
             </Link>
           ))}
+          <Link
+            to="/login"
+            className="text-xl font-heading font-bold uppercase text-slate-300 hover:text-white flex items-center gap-3"
+            onClick={closeMenu}
+          >
+            <UserCircle className="w-6 h-6 text-red-500" />
+            {isLoggedIn ? 'Go to Dashboard' : 'Client Login'}
+          </Link>
           <Link 
             to="/contact" 
             className="bg-red-600 text-white py-4 rounded-2xl text-center font-bold uppercase tracking-widest active:scale-95 transition-transform"

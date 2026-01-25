@@ -1,6 +1,7 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, TrendingUp, Users, Zap, ShieldCheck, MessageCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, TrendingUp, Users, Zap, ShieldCheck, MessageCircle, Lock, LayoutDashboard } from 'lucide-react';
 import { SERVICES, INDUSTRIES, getIcon } from '../constants';
 import SEO from '../components/SEO';
 
@@ -38,6 +39,12 @@ const Home: React.FC = () => {
             <Link to="/portfolio" className="w-full sm:w-auto bg-neutral-900 hover:bg-neutral-800 text-white px-8 py-4 rounded-full text-lg font-bold transition-all flex items-center justify-center border border-neutral-800 hover:border-red-600/50 hover:scale-105 active:scale-95">
               View Our Work
             </Link>
+          </div>
+          
+          <div className="mt-8 flex items-center justify-center gap-2 animate-fade-in-up" style={{animationDelay: '0.2s'}}>
+            <Lock className="w-3 h-3 text-slate-500" />
+            <span className="text-slate-500 text-sm">Existing Client?</span>
+            <Link to="/login" className="text-red-500 font-bold text-sm hover:text-red-400 hover:underline transition-all">Login to Dashboard</Link>
           </div>
 
           <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-red-900/10 pt-12">
@@ -149,6 +156,77 @@ const Home: React.FC = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Client Portal Promo Section */}
+      <section className="py-24 bg-neutral-900/30 border-y border-neutral-900">
+        <div className="container mx-auto px-6">
+            <div className="flex flex-col lg:flex-row items-center gap-16">
+                <div className="lg:w-1/2">
+                    <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass border border-red-500/20 text-red-500 text-sm font-semibold mb-6">
+                        <LayoutDashboard className="w-4 h-4" />
+                        <span>Client Portal</span>
+                    </div>
+                    <h2 className="text-3xl md:text-5xl font-heading font-extrabold text-white mb-6">
+                        Real-Time Project <br/> <span className="text-gradient">Transparency</span>
+                    </h2>
+                    <p className="text-slate-400 text-lg mb-8 leading-relaxed">
+                        We believe in complete openness. Our custom client dashboard lets you track project milestones, view designs, and manage invoices in real-time.
+                    </p>
+                    <div className="space-y-4 mb-10">
+                        {['Live Progress Tracking', 'Direct Design Approvals', 'Invoice & Payment History'].map((feat, i) => (
+                            <div key={i} className="flex items-center gap-3 text-slate-300">
+                                <CheckCircle2 className="w-5 h-5 text-red-600" />
+                                <span>{feat}</span>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="flex flex-wrap gap-4">
+                        <Link to="/login" className="bg-white text-black hover:bg-slate-200 px-8 py-3 rounded-xl font-bold transition-all flex items-center gap-2">
+                            Login to Portal <ArrowRight className="w-4 h-4" />
+                        </Link>
+                        <Link to="/contact" className="px-8 py-3 rounded-xl font-bold text-white border border-neutral-800 hover:border-red-600/50 hover:bg-red-600/10 transition-all">
+                            Become a Client
+                        </Link>
+                    </div>
+                </div>
+                <div className="lg:w-1/2 relative group w-full">
+                    <div className="absolute inset-0 bg-red-600/20 rounded-[2.5rem] blur-2xl group-hover:blur-3xl transition-all duration-700 opacity-50"></div>
+                    <div className="glass rounded-[2.5rem] p-8 border border-neutral-800 relative z-10 transform group-hover:scale-[1.02] transition-transform duration-500">
+                        {/* Mock Dashboard UI */}
+                        <div className="flex items-center justify-between mb-8 border-b border-neutral-800 pb-4">
+                            <div className="flex items-center gap-3">
+                               <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center text-white font-bold">JD</div>
+                               <div>
+                                   <div className="text-white font-bold text-sm">John's Business</div>
+                                   <div className="text-green-500 text-[10px] uppercase font-bold">Active Project</div>
+                               </div>
+                            </div>
+                            <LayoutDashboard className="text-slate-600" />
+                        </div>
+                        <div className="space-y-4">
+                            <div className="bg-neutral-900/50 p-4 rounded-xl border border-neutral-800">
+                                <div className="flex justify-between text-xs text-slate-500 mb-2 uppercase font-bold">Development Phase</div>
+                                <div className="w-full h-2 bg-neutral-800 rounded-full overflow-hidden">
+                                    <div className="w-3/4 h-full bg-red-600 rounded-full"></div>
+                                </div>
+                                <div className="mt-2 text-right text-white font-bold text-sm">75% Complete</div>
+                            </div>
+                            <div className="flex gap-3">
+                                <div className="flex-1 bg-neutral-900/50 p-4 rounded-xl border border-neutral-800 text-center">
+                                    <div className="text-2xl font-bold text-white mb-1">3</div>
+                                    <div className="text-[10px] text-slate-500 uppercase">Pending Tasks</div>
+                                </div>
+                                <div className="flex-1 bg-neutral-900/50 p-4 rounded-xl border border-neutral-800 text-center">
+                                    <div className="text-2xl font-bold text-white mb-1">12</div>
+                                    <div className="text-[10px] text-slate-500 uppercase">Days Left</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
       </section>
 
