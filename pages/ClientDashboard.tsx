@@ -1,9 +1,4 @@
 
-import React from 'react';
-
-// This component has been removed as per requirements.
-const ClientDashboard: React.FC = () => {
-  return null;
-};
-
-export default ClientDashboard;
+// This file is deprecated and intentionally left empty to prevent build errors.
+// The Client Dashboard functionality has been removed.
+export default function() { return null; }

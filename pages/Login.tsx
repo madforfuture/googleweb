@@ -18,8 +18,13 @@ const Login: React.FC = () => {
     const session = localStorage.getItem('mf_session');
     if (session) {
       try {
-        const { role } = JSON.parse(session);
-        if (role === 'admin') navigate('/admin');
+        const parsed = JSON.parse(session);
+        // Strict check: Only allow admin role, otherwise clear session
+        if (parsed && parsed.role === 'admin') {
+          navigate('/admin');
+        } else {
+          localStorage.removeItem('mf_session');
+        }
       } catch (e) {
         localStorage.removeItem('mf_session');
       }
