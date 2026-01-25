@@ -1,42 +1,12 @@
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
-import Loading from '../components/Loading';
-import { BlogPost } from '../types';
 import { INITIAL_BLOGS } from '../constants';
 
 const Blog: React.FC = () => {
-  const [blogs, setBlogs] = useState<BlogPost[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    // Simulate a network delay for a premium feel
-    const timer = setTimeout(() => {
-      const saved = localStorage.getItem('mf_blogs');
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) {
-            setBlogs(parsed);
-          } else {
-            setBlogs(INITIAL_BLOGS);
-          }
-        } catch (e) {
-          console.error("Failed to parse blogs, reverting to default.", e);
-          setBlogs(INITIAL_BLOGS);
-        }
-      } else {
-        setBlogs(INITIAL_BLOGS);
-        localStorage.setItem('mf_blogs', JSON.stringify(INITIAL_BLOGS));
-      }
-      setIsLoading(false);
-    }, 800);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (isLoading) return <Loading fullPage />;
+  const blogs = INITIAL_BLOGS;
 
   return (
     <div className="pt-32 pb-20 bg-black min-h-screen">

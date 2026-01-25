@@ -87,8 +87,6 @@ const Footer: React.FC = () => {
           <p>© {new Date().getFullYear()} Mad for Future. All rights reserved.</p>
           <div className="flex items-center space-x-6 mt-4 md:mt-0">
              <span className="text-slate-500">Founder: Akash Sankarasetty</span>
-             <span className="w-px h-3 bg-slate-800"></span>
-             <Link to="/login" className="hover:text-red-500 transition-colors">Admin</Link>
           </div>
           <div className="flex space-x-8 mt-4 md:mt-0">
             <Link to="/privacy" className="hover:text-red-500 transition-colors">Privacy</Link>

@@ -4,47 +4,20 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, User, Share2, Globe, ExternalLink, Linkedin, Twitter, MessageCircle, Check } from 'lucide-react';
 import SEO from '../components/SEO';
 import Loading from '../components/Loading';
-import { BlogPost as IBlogPost } from '../types';
 import { INITIAL_BLOGS } from '../constants';
 
 const BlogPost: React.FC = () => {
   const { id } = useParams();
-  const [blog, setBlog] = useState<IBlogPost | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      // Try to get blogs from local storage
-      const saved = localStorage.getItem('mf_blogs');
-      let allBlogs: IBlogPost[] = [];
-
-      if (saved) {
-        try {
-          allBlogs = JSON.parse(saved);
-        } catch (e) {
-          console.error("Error parsing blogs", e);
-          allBlogs = INITIAL_BLOGS;
-        }
-      } else {
-        // Fallback to initial constants if nothing in storage
-        allBlogs = INITIAL_BLOGS;
-      }
-
-      const found = allBlogs.find(b => b.id === id);
-      setBlog(found || null);
-      setIsLoading(false);
-    }, 600);
-    return () => clearTimeout(timer);
-  }, [id]);
+  // Directly find from constants
+  const blog = INITIAL_BLOGS.find(b => b.id === id);
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
-
-  if (isLoading) return <Loading fullPage />;
 
   if (!blog) {
     return (

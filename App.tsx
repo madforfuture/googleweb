@@ -8,8 +8,6 @@ import Services from './pages/Services';
 import Contact from './pages/Contact';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
-import Admin from './pages/Admin';
-import Login from './pages/Login';
 import SEO from './components/SEO';
 import { CheckCircle2, Zap, ArrowRight, Globe, BarChart3, Rocket } from 'lucide-react';
 
@@ -122,8 +120,6 @@ const App: React.FC = () => {
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogPost />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/admin" element={<Admin />} />
           </Routes>
         </main>
         <Footer />
